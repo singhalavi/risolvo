@@ -502,6 +502,8 @@
 #view-student .topic{border:1px solid #e2e6f1!important;border-left:4px solid transparent!important;border-radius:15px;padding:13px 14px;background:#fff;box-shadow:0 4px 14px rgba(20,36,92,.045)}
 #view-student .topic:hover{background:#fff;transform:translateY(-1px);border-color:#cfd7ee!important;box-shadow:0 9px 22px rgba(20,36,92,.08)}
 #view-student .topic.is-green{border-left-color:var(--green)!important;background:var(--green-row-bg)}
+#view-student .topic.is-amber{border-left-color:var(--amber)!important;background:#fffaf2}
+#view-student .topic.is-amber:hover{background:#fffaf2}
 #view-student .topic-title{font-size:14.2px}.btn-practice{padding:7px 12px;background:#f2f5ff}
 .qz-card,.qz-complete{border-radius:22px;box-shadow:0 14px 38px rgba(20,36,92,.09)}
 @keyframes dashboard-in{from{opacity:0}to{opacity:1}}
@@ -886,6 +888,8 @@ body.question-bank-focus .wrap{padding-top:16px}
 .btn-practice:focus-visible{outline:3px solid var(--navy-100);outline-offset:2px}
 .btn-practice.complete{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 11px rgba(11,122,94,.20)}
 .btn-practice.complete:hover{background:#086c53;border-color:#086c53;box-shadow:0 7px 15px rgba(11,122,94,.24)}
+.btn-practice.attempted{background:var(--amber);border-color:var(--amber);color:#fff;box-shadow:0 4px 11px rgba(182,90,0,.20)}
+.btn-practice.attempted:hover{background:#954900;border-color:#954900;box-shadow:0 7px 15px rgba(182,90,0,.24)}
 .btn-practice .qz-score,.btn-practice .qz-done{color:rgba(255,255,255,.84)}
 .qz-done{font-weight:800}
 .qz-tag.firstwrong{background:var(--amber-bg);color:var(--amber);border-color:#f3ddba}
@@ -1758,12 +1762,13 @@ function qzPracticeBtn(id){
   const s = qzTopicScore(id) || {c:0,w:0,u:0,n:0};
   const att   = s.c + s.w;
   const done  = qzTopicComplete(s);
+  const attemptedAll = att>0 && s.u===0;
   // Topic progress is correct-only. Attempts still drive resume/reset behaviour.
   const tally = ' <span class="qz-score">'+s.c+'/'+s.n+'</span>';
   const tick  = done ? ' <span class="qz-done" title="All questions correct">\u2713</span>' : '';
   const xpBadge = done && completedXpTopics.includes(xpTopicKey(currentSubjectId,id)) ? ' <span class="xp-mini">+50 XP</span>' : '';
-  const action = done ? 'Review' : att>0 ? 'Continue' : 'Start practice';
-  const btn = '<button class="btn-practice'+(done?' complete':'')+'" data-practice="'+id+
+  const action = done || attemptedAll ? 'Review' : att>0 ? 'Continue' : 'Start practice';
+  const btn = '<button class="btn-practice'+(done?' complete':attemptedAll?' attempted':'')+'" data-practice="'+id+
          '" title="'+s.c+' of '+s.n+' correct">'+action+tally+tick+'</button>';
   // only offer a reset once there is practice history to clear
   const dirty = att>0;
@@ -3276,7 +3281,8 @@ function renderStudent(){
               ${topicScore.u>0?`<span class="sep">•</span><span class="unattempted">${topicScore.u} not attempted</span>`:""}
             </div>` : "";
       const el=document.createElement("div");
-      el.className="topic"+(completed?" is-green":"");
+      const attemptedAll=attempted>0&&topicScore.u===0;
+      el.className="topic"+(completed?" is-green":attemptedAll?" is-amber":"");
       el.dataset.id=t.id;
       el.innerHTML=`
         <div class="topic-left">
