@@ -16,7 +16,8 @@
   "imports": {
     "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
     "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
-    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+    "firebase/storage": "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"
   }
 }
 </script>
@@ -261,6 +262,7 @@
   #view-admin.is-detail .admin-grid{display:block;max-width:980px;margin:0 auto}
   #view-admin.is-detail .admin-grid > .panel:last-child{border:none;box-shadow:none;background:transparent;padding:0}
   #view-admin.is-detail #adminDetail{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px;box-shadow:var(--shadow-sm)}
+  .admin-student-picker{max-width:520px;margin:0 0 14px}
   #btnAdminBack{display:inline-flex;align-items:center;gap:6px}
   .students-list{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
   .student-row{
@@ -602,9 +604,10 @@
 .batch-card b{display:block;color:var(--ink);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .batch-card span{display:block;margin-top:4px;color:var(--muted);font-size:11.2px;line-height:1.35}
 body.batch-focus{overflow:hidden}
+body.batch-focus .site-header,body.batch-focus .portal-header-spacer{display:none!important}
 body.batch-focus .toast,body.batch-focus .xp-toast{z-index:150}
 .batch-detail{display:none}
-.batch-detail.show{display:block;position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.batch-detail.show{display:block;position:fixed;inset:0;z-index:1200;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 .batch-focus-shell{min-height:100%;background:var(--bg)}
 .batch-focus-header{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;box-shadow:0 8px 24px rgba(0,20,74,.18)}
 .batch-focus-header-inner{max-width:1240px;margin:0 auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -658,6 +661,13 @@ body.batch-focus .toast,body.batch-focus .xp-toast{z-index:150}
 .admin-leader-score strong{display:block;margin-bottom:2px;color:var(--navy);font-size:13.5px;white-space:nowrap}
 #adminPractice{display:block}
 #view-admin.is-detail #adminPractice{display:none !important}
+.admin-dashboard-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.admin-dashboard-tools>.admin-practice-section{margin:0}
+.admin-homework-card{min-height:112px}
+#view-admin.question-bank-open .admin-dashboard-tools{display:block}
+#view-admin.question-bank-open .admin-homework-card{display:none}
+#view-admin.is-detail .admin-dashboard-tools{display:none}
+@media(max-width:760px){.admin-dashboard-tools{grid-template-columns:1fr}}
 .admin-practice-section{padding:18px;margin:0 0 16px;border-radius:var(--radius-lg)}
 .admin-practice-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .admin-practice-head h3{margin:0;font-family:"Newsreader",serif;font-size:23px;font-weight:600}
@@ -1009,6 +1019,7 @@ body.question-bank-focus .wrap{padding-top:16px}
 
   <!-- STUDENT -->
   <div id="view-student" class="view">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><a class="btn btn-primary" href="./homework/">Homework →</a></div>
     <div class="subject-bar" id="studentSubjectBar">
       <span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Subject</span>
       <div id="subjectOptionsStudent" class="subject-options" role="group" aria-label="Choose subject"></div>
@@ -1098,6 +1109,7 @@ body.question-bank-focus .wrap{padding-top:16px}
       <span id="physicsLoadStatus" class="hint" role="status" hidden></span>
     </div>
 
+    <div class="admin-dashboard-tools">
     <section id="adminPractice" class="card admin-practice-section" aria-labelledby="adminPracticeTitle">
       <div class="admin-practice-head">
         <div>
@@ -1139,6 +1151,17 @@ body.question-bank-focus .wrap{padding-top:16px}
         <div id="adminPracticeBatchResults" class="question-bank-batch-results" hidden></div>
       </div>
     </section>
+    <section class="card admin-practice-section admin-homework-card" aria-labelledby="adminHomeworkCardTitle">
+      <div class="admin-practice-head">
+        <div>
+          <div class="section-label">Assignments</div>
+          <h3 id="adminHomeworkCardTitle">Homework</h3>
+          <p>Create and assign papers to batches, then review student submissions.</p>
+        </div>
+        <a class="btn btn-primary" href="./homework/">Manage Homework →</a>
+      </div>
+    </section>
+    </div>
 
     <div class="admin-grid">
       <div class="card panel">
@@ -1224,6 +1247,12 @@ body.question-bank-focus .wrap{padding-top:16px}
 
       <div class="card panel">
         <div class="detail-kicker">Student detail</div>
+        <div class="admin-student-picker field">
+          <label for="adminStudentSelect">Select a student</label>
+          <select id="adminStudentSelect" class="batch-filter-select" aria-controls="adminDetail">
+            <option value="">Loading students…</option>
+          </select>
+        </div>
         <div id="adminDetailEmpty" class="empty">Select a student to see their full breakdown and topic progress.</div>
         <div id="adminDetail" style="display:none">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -1354,7 +1383,7 @@ body.question-bank-focus .wrap{padding-top:16px}
           .portal-forgot-password{color:#0d2b50}.portal-login-field input:focus{border-color:#ff8a00;box-shadow:0 0 0 3px rgba(255,138,0,.16)}
           @media(max-width:720px){.site-header .nav{width:calc(100% - 32px);min-height:72px;padding:12px 0}.site-header .nav-links{width:100%;justify-content:space-between}.site-header .nav-links a{padding:8px 7px;font-size:.82rem}.portal-account{margin-left:auto}}
         </style>
-        <footer class="site-footer">© Risolvo <span aria-hidden="true">·</span> <a href="../about-us/">About Us</a><a href="../contact/">Contact</a><div class="portal-footer-social"><a href="https://www.youtube.com/@Risolvo">YouTube</a><a href="https://www.instagram.com/RisolvoStudio/">Instagram</a><a href="https://www.tiktok.com/@RisolvoStudio">TikTok</a><a href="https://www.facebook.com/RisolvoStudio/">Facebook</a></div></footer>
+        <footer class="site-footer">© Risolvo <span aria-hidden="true">·</span> <a href="../about-us/">About Us</a><a href="../contact/">Contact</a><div class="portal-footer-social"><a href="https://www.youtube.com/@Risolvo">YouTube</a><a href="https://www.instagram.com/risolvo.co.uk/">Instagram</a><a href="https://www.tiktok.com/@RisolvoStudio">TikTok</a><a href="https://www.facebook.com/risolvo.co.uk">Facebook</a></div></footer>
     </div>
     
 </div>
@@ -1964,6 +1993,7 @@ function showView(name,{preserveAuthMessage=false}={}){
     whoPill.textContent=currentUser.displayName||currentUser.email;
     whoPill.className="pill "+(currentUser.role==="admin"?"pill-admin":"pill-student");
   }
+  window.dispatchEvent(new Event("risolvo-homework-context"));
 }
 
 
@@ -2188,6 +2218,7 @@ async function loadStudentBatches(){
     }
     populateSubjectSelectors();
     if(currentUser?.role==="student") renderStudent();
+    window.dispatchEvent(new Event("risolvo-homework-context"));
     if(studentBatchesCache.length) await syncOwnLeaderboardCache();
     else renderStudentLeaderboard();
   }catch(e){ console.warn("student batches load failed",e); studentBatchesLoaded=true; populateSubjectSelectors(); renderStudentLeaderboard(true); }
@@ -2268,6 +2299,7 @@ async function loadAdminBatches(){
     renderAdminBatches();
     renderAdminList();
     renderInviteBatchChecks();
+    window.dispatchEvent(new Event("risolvo-homework-context"));
     if(adminQuestionBankOpen&&adminQuestionBankLoaded) renderAdminPractice();
   }catch(e){
     adminBatchesLoaded=false;
@@ -3675,6 +3707,33 @@ function renderAdminPractice(){
 
 /* Admin rendering */
 function renderAdminList(){
+  const studentSelect=$("adminStudentSelect");
+  if(studentSelect){
+    const students=allStudentsCache.filter(s=>s.role==="student").sort((a,b)=>(a.displayName||a.email||"").localeCompare(b.displayName||b.email||""));
+    studentSelect.innerHTML="";
+    const placeholder=document.createElement("option");
+    placeholder.value="";
+    placeholder.textContent=students.length?"Choose a student…":"No students available";
+    studentSelect.appendChild(placeholder);
+    for(const student of students){
+      const option=document.createElement("option");
+      option.value=student.uid;
+      option.textContent=`${student.displayName||"Name not provided"} — ${student.email||"No email"}`;
+      studentSelect.appendChild(option);
+    }
+    studentSelect.value=selectedStudentUid||"";
+    studentSelect.disabled=!students.length;
+    if(!studentSelect._bound){
+      studentSelect._bound=true;
+      studentSelect.addEventListener("change",()=>{
+        const student=allStudentsCache.find(item=>item.uid===studentSelect.value&&item.role==="student");
+        if(!student) return;
+        adminDetailReturnBatchId="";
+        selectedStudentUid=student.uid;
+        renderAdminDetail(student);
+      });
+    }
+  }
   const list=$("studentsList"); if(!list) return; list.innerHTML="";
   if(!adminBatchesLoaded){
     list.innerHTML='<div class="empty">Loading student batch assignments…</div>';
@@ -3707,6 +3766,8 @@ function renderAdminList(){
 }
 function renderAdminDetail(s, keepFullscreen=false){
   if(!s) return;
+  const studentSelect=$("adminStudentSelect");
+  if(studentSelect) studentSelect.value=s.uid;
   const viewAdmin=$("view-admin");
   const emptyEl=$("adminDetailEmpty");
   const detailEl=$("adminDetail");
@@ -3802,6 +3863,7 @@ function renderAdminDetail(s, keepFullscreen=false){
       adminFilters={strand:"all", q:"", rag:null, todo:false};
       if($("adminSearch")) $("adminSearch").value="";
       selectedStudentUid=null;
+      if(studentSelect) studentSelect.value="";
       if(detailEl) detailEl.style.display="none";
       if(emptyEl) emptyEl.style.display="block";
       document.querySelectorAll(".student-row").forEach(r=>r.classList.remove("active"));

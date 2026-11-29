@@ -1,0 +1,66 @@
+.homework-panel{margin:0 0 22px;padding:18px 20px}
+.homework-panel-head,.homework-admin-head,.homework-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.homework-panel-head h2,.homework-dialog-head h2{margin:2px 0 5px;font-family:"Newsreader",serif;font-size:25px;font-weight:600}
+.homework-panel-head p:not(.section-label){margin:0;color:var(--muted);font-size:12.5px}
+.homework-list{display:grid;gap:10px;margin-top:15px}
+.homework-card,.homework-admin-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.homework-card-main{min-width:0;flex:1}
+.homework-card-kicker{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:var(--navy);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.homework-card-kicker span{padding:4px 8px;border-radius:999px;background:var(--navy-50);border:1px solid var(--navy-100)}
+.homework-card h3{margin:7px 0 4px;color:var(--ink);font-size:15px}
+.homework-card p{margin:0;color:var(--muted);font-size:12.2px;line-height:1.45}
+.homework-card-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:11px;font-weight:700}
+.homework-submit-status{padding:3px 8px;border:1px solid #f3ddba;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
+.homework-submit-status.is-submitted{border-color:#bfe9d9;background:var(--green-bg);color:var(--green)}
+.homework-card-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.homework-card-actions .btn{white-space:nowrap}
+.homework-empty{padding:15px;border:1px dashed var(--line-strong);border-radius:12px;background:#fbfcff;color:var(--muted);font-size:12.5px;text-align:center}
+.homework-admin-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+#view-admin.is-detail #adminHomework,#view-admin.question-bank-open #adminHomework{display:none!important}
+.homework-admin-head h3{margin:2px 0 4px;font-family:"Newsreader",serif;font-size:22px;font-weight:600}
+.homework-admin-head p:not(.section-label){margin:0;color:var(--muted);font-size:12px}
+.homework-create{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.homework-create summary{color:var(--navy);font-size:12.5px;font-weight:800;cursor:pointer}
+.homework-form{display:grid;gap:12px;margin-top:13px}
+.homework-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.homework-field-wide{grid-column:1/-1}
+.homework-form select[multiple]{min-height:100px}
+.homework-form small,.homework-submission-form small{color:var(--muted);font-size:10.8px}
+.homework-form textarea,.homework-submission-form textarea,.homework-review-fields textarea{resize:vertical}
+.homework-admin-list{display:grid;gap:9px;margin-top:13px}
+.homework-admin-cards{display:grid;gap:8px}
+.homework-admin-card{flex-wrap:wrap;padding:12px}
+.homework-admin-card>div:first-child{display:grid;gap:4px;min-width:0;flex:1}
+.homework-admin-card>div:first-child span{color:var(--muted);font-size:11px}
+.homework-submissions{display:grid;gap:8px;width:100%;padding-top:10px;border-top:1px solid var(--line)}
+.homework-submission{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfcff}
+.homework-submission-head{display:flex;justify-content:space-between;gap:10px;color:var(--navy);font-size:12px}
+.homework-submission>p{margin:7px 0;color:var(--ink-2);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.homework-review-fields{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:end;gap:8px;margin-top:10px}
+.homework-review-fields .field{display:grid;gap:4px}
+.homework-review-fields label{color:var(--muted);font-size:10.5px;font-weight:700}
+.homework-review-fields input,.homework-review-fields textarea{width:100%;min-width:0;padding:8px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;font:inherit;font-size:12px}
+.homework-dialog-wrap{position:fixed;inset:0;z-index:300;background:rgba(4,19,38,.66);display:grid;place-items:center;padding:18px}
+.homework-dialog-wrap[hidden]{display:none!important}
+.homework-dialog{display:flex;flex-direction:column;width:min(1100px,100%);max-height:min(92vh,1000px);overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.homework-dialog-head{padding:17px 20px;border-bottom:1px solid var(--line)}
+.homework-dialog-head h2{font-size:22px}
+.homework-dialog-head .hint{margin:0}
+.homework-dialog-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);min-height:0;overflow:auto}
+.homework-resource{display:grid;grid-template-rows:auto minmax(300px,1fr);min-height:500px;padding:13px;background:#f4f6fc}
+.homework-resource-actions{display:flex;gap:7px;flex-wrap:wrap;padding-bottom:10px}
+.homework-resource iframe{width:100%;height:100%;min-height:470px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.homework-submission-form{display:flex;flex-direction:column;gap:12px;padding:18px}
+.homework-submission-form h3{margin:0;font-size:15px}
+.homework-submission-form>p{margin:-6px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.homework-submission-form .field{display:grid;gap:6px}
+.homework-submission-form label{color:var(--ink-2);font-size:11.5px;font-weight:700}
+.homework-submission-form textarea,.homework-submission-form input[type=file]{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font:inherit;font-size:12px}
+.homework-submit-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.homework-submit-row .hint{font-size:11px}
+.homework-existing-file{display:block;margin-top:6px;color:var(--muted)}
+.homework-feedback{margin-top:3px;padding:11px;border:1px solid #bfe9d9;border-radius:10px;background:#f3fbf7;font-size:12px}
+.homework-feedback p{margin:5px 0 0;white-space:pre-wrap}
+body.homework-dialog-open{overflow:hidden}
+@media(max-width:760px){.homework-card{align-items:stretch;flex-direction:column}.homework-card-actions{width:100%}.homework-card-actions .btn{flex:1;justify-content:center}.homework-dialog-wrap{padding:7px}.homework-dialog{max-height:96vh}.homework-dialog-body{grid-template-columns:1fr}.homework-resource{min-height:0;grid-template-rows:auto 58vh}.homework-resource iframe{min-height:400px}.homework-submission-form{padding:15px}.homework-review-fields{grid-template-columns:1fr}.homework-review-fields .btn{justify-self:start}}
+@media(max-width:520px){.homework-panel{padding:15px}.homework-form-grid{grid-template-columns:1fr}.homework-field-wide{grid-column:auto}.homework-dialog-head{padding:13px}.homework-dialog-head h2{font-size:19px}.homework-admin-card{align-items:stretch;flex-direction:column}.homework-admin-card>button{align-self:flex-start}}

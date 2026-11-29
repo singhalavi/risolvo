@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071d39">
+  <title>Homework | Risolvo</title>
+  <link rel="icon" type="image/png" href="../../assets/risolvo-round-logo.png">
+  <link rel="stylesheet" href="../homework.css">
+  <link rel="stylesheet" href="./homework-page.css">
+  <script type="importmap">
+    {"imports":{
+      "firebase/app":"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+      "firebase/auth":"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+      "firebase/firestore":"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+      "firebase/storage":"https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"
+    }}
+  </script>
+</head>
+<body class="homework-page">
+  <header class="homework-site-header">
+    <a class="homework-brand" href="../../"><img src="../../assets/risolvo-round-logo.png" alt=""><span>Risolvo<em>.</em></span></a>
+    <nav aria-label="Portal navigation"><a href="../">Back to portal</a><a class="is-current" href="./">Homework</a></nav>
+    <div class="homework-account"><span id="homeworkUserName"></span><button id="homeworkSignOut" type="button" hidden>Log out</button></div>
+  </header>
+  <main class="homework-page-main">
+    <section id="homeworkLoading" class="homework-state" role="status">Loading homework…</section>
+    <section id="homeworkLogin" class="homework-login-card" hidden>
+      <p class="section-label">Risolvo portal</p><h1>Sign in to Homework</h1>
+      <p>Use your Student Portal account to view assignments and submit your work.</p>
+      <form id="homeworkLoginForm">
+        <label>Email<input id="homeworkLoginEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="homeworkLoginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <button class="homework-text-button" id="homeworkForgotPassword" type="button">Forgot password?</button>
+        <button class="btn" id="homeworkGoogleLogin" type="button">Continue with Google</button>
+        <p id="homeworkLoginStatus" role="status"></p>
+      </form>
+    </section>
+    <section id="homeworkApp" hidden>
+      <div class="homework-page-heading"><div><p class="section-label">Risolvo portal</p><h1>Homework</h1><p id="homeworkPageIntro">Your homework, in one place.</p></div><span id="homeworkRoleBadge" class="pill"></span></div>
+      <section id="studentHomeworkPage" hidden>
+        <div class="homework-page-toolbar"><div><h2>Assigned to me</h2><p>Most recent assignments appear first.</p></div><span id="studentHomeworkPageCount" class="pill"></span></div>
+        <div id="studentHomeworkPageList" class="homework-page-list"></div>
+      </section>
+      <section id="adminHomeworkPage" hidden>
+        <div class="homework-admin-toolbar"><div class="field"><label for="homeworkAdminBatch">Selected batch</label><select id="homeworkAdminBatch"></select></div><button id="homeworkRefresh" class="btn" type="button">Refresh</button></div>
+        <section class="homework-page-section"><div class="homework-page-toolbar"><div><h2>Batch homework</h2><p>Assignments currently given to the selected batch.</p></div><span id="adminHomeworkCount" class="pill"></span></div><div id="adminHomeworkAssignments" class="homework-page-list"></div></section>
+        <section class="homework-page-section"><div class="homework-page-toolbar"><div><h2>Assign a paper</h2><p>Choose a saved paper, set the instructions and due date, then publish to this batch.</p></div></div>
+          <form id="assignPaperForm" class="homework-editor">
+            <div class="homework-filter-row"><label>Subject<select id="paperFilterSubject"></select></label><label>Main topic<select id="paperFilterStrand"></select></label><label>Topic or subtopic<input id="paperFilterText" type="search" placeholder="Filter papers"></label></div>
+            <label>Question paper<select id="existingPaperSelect" required></select></label>
+            <div id="selectedPaperSummary" class="homework-paper-summary">Choose a paper to see its topic details.</div>
+            <div class="homework-filter-row"><label>Homework label<input id="assignmentCode" placeholder="e.g. Geometry-H2-Angles" required maxlength="70"></label><label>Due date<input id="assignmentDue" type="date"></label></div>
+            <label>Instructions<textarea id="assignmentInstructions" rows="3" placeholder="Tell students what to complete and how to submit it."></textarea></label>
+            <button class="btn btn-primary" type="submit">Assign homework to batch</button><span id="assignPaperStatus" role="status"></span>
+          </form>
+        </section>
+        <details class="homework-page-section homework-create-paper"><summary><strong>Create a new paper</strong><span>Upload a PDF and save its topic details to the paper library.</span></summary>
+          <form id="createPaperForm" class="homework-editor">
+            <div class="homework-filter-row"><label>Subject<select id="newPaperSubject" required></select></label><label>Main topic<select id="newPaperStrand" required></select></label></div>
+            <div class="homework-filter-row"><label>Topic<select id="newPaperTopic" required><option value="">Choose a topic</option></select></label><label>Subtopic<input id="newPaperSubtopic" placeholder="e.g. Pythagoras' theorem" maxlength="100"></label></div>
+            <div class="homework-filter-row"><label>Paper label<input id="newPaperCode" placeholder="Choose a topic to generate the prefix" required maxlength="120"><small>Subject, main topic and topic are prefixed automatically. Add your own label after the prefix.</small></label><label>Paper title<input id="newPaperTitle" placeholder="e.g. Angles in parallel lines" required maxlength="120"></label></div>
+            <label>Paper PDF<input id="newPaperFile" type="file" accept="application/pdf,.pdf"><small>PDFs are stored in private Cloudflare R2 (max 20 MB). Or provide a hosted PDF URL below.</small></label>
+            <label>Answer PDF (optional)<input id="newPaperAnswerFile" type="file" accept="application/pdf,.pdf"><small>Stored privately and available to admins in the paper library.</small></label>
+            <label>PDF URL (optional)<input id="newPaperUrl" type="url" placeholder="https://…"></label>
+            <label>Paper notes (optional)<textarea id="newPaperNotes" rows="2" placeholder="Exam board, year, page range, or notes for the teacher"></textarea></label>
+            <button class="btn btn-primary" type="submit">Save paper to library</button><span id="createPaperStatus" role="status"></span>
+          </form>
+        </details>
+        <section class="homework-page-section"><div class="homework-page-toolbar"><div><h2>Paper library</h2><p>Saved papers can be assigned to any batch.</p></div><span id="paperLibraryCount" class="pill"></span></div><div id="homeworkPaperLibrary" class="homework-page-list"></div></section>
+      </section>
+    </section>
+  </main>
+  <dialog id="homeworkDetailDialog" class="homework-detail-dialog"><div class="homework-dialog-head"><div><p id="homeworkDetailCode" class="section-label"></p><h2 id="homeworkDetailTitle">Homework</h2><p id="homeworkDetailMeta" class="hint"></p></div><button id="homeworkDetailClose" class="btn" type="button">Close</button></div><div id="homeworkDetailBody" class="homework-detail-body"></div></dialog>
+  <script type="module" src="../homework.js?v=20261129-delete-homework"></script>
+</body>
+</html>

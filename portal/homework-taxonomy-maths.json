@@ -1,0 +1,698 @@
+[
+  {
+    "id": "N1",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Number types & place value",
+    "subtopics": [
+      "Integers",
+      "decimals",
+      "ordering",
+      "multiplying & dividing decimals"
+    ]
+  },
+  {
+    "id": "N2",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Powers, roots & index laws",
+    "subtopics": [
+      "Index laws",
+      "square/cube roots",
+      "powers of a base"
+    ]
+  },
+  {
+    "id": "N3",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Standard form",
+    "subtopics": [
+      "Large/small numbers",
+      "calculations in std form",
+      "adding in std form"
+    ]
+  },
+  {
+    "id": "N4",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Surds — simplify & rationalise",
+    "subtopics": [
+      "Simplify surds",
+      "rationalise denominator",
+      "a + b√c form"
+    ]
+  },
+  {
+    "id": "N5",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Fractions, decimals, percentages",
+    "subtopics": [
+      "Four ops",
+      "mixed numbers",
+      "conversions",
+      "fractions of amounts"
+    ]
+  },
+  {
+    "id": "N6",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Percentage change & reverse %",
+    "subtopics": [
+      "Increase/decrease",
+      "reverse %",
+      "profit/loss",
+      "successive changes"
+    ]
+  },
+  {
+    "id": "N7",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Rounding, estimation & error intervals",
+    "subtopics": [
+      "DP",
+      "SF",
+      "truncation",
+      "estimation",
+      "error intervals"
+    ]
+  },
+  {
+    "id": "N8",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "HCF, LCM, product of primes",
+    "subtopics": [
+      "Prime factorisation",
+      "HCF/LCM from index form",
+      "Venn"
+    ]
+  },
+  {
+    "id": "N9",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Calculator skills & checking",
+    "subtopics": [
+      "Efficient use",
+      "all display figures",
+      "reciprocals",
+      "BIDMAS"
+    ]
+  },
+  {
+    "id": "N10",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Negative & fractional indices",
+    "subtopics": [
+      "Negative",
+      "fractional and zero powers; root-then-power"
+    ]
+  },
+  {
+    "id": "N11",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Upper & lower bounds in calculations",
+    "subtopics": [
+      "Bounds in calculations",
+      "suitable degree of accuracy"
+    ]
+  },
+  {
+    "id": "N12",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Recurring decimals to fractions",
+    "subtopics": [
+      "Convert recurring to fraction; sums and products"
+    ]
+  },
+  {
+    "id": "N13",
+    "strand": "N",
+    "strandName": "Number",
+    "title": "Compound interest, growth & decay",
+    "subtopics": [
+      "Growth/decay",
+      "depreciation",
+      "reverse",
+      "changing rates"
+    ]
+  },
+  {
+    "id": "A1",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Simplifying & expanding single brackets",
+    "subtopics": [
+      "Collect like terms",
+      "single brackets",
+      "factorise fully"
+    ]
+  },
+  {
+    "id": "A2",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Double/triple brackets & factorising",
+    "subtopics": [
+      "Expand (x+a)(x+b) and three brackets",
+      "factorise quadratics",
+      "DOTS"
+    ]
+  },
+  {
+    "id": "A3",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Linear equations & inequalities",
+    "subtopics": [
+      "Solve",
+      "inequalities",
+      "number line",
+      "integer solutions"
+    ]
+  },
+  {
+    "id": "A4",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Changing the subject",
+    "subtopics": [
+      "Rearrange formula",
+      "incl. powers/roots and subject appearing twice"
+    ]
+  },
+  {
+    "id": "A5",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Simultaneous equations (linear)",
+    "subtopics": [
+      "Elimination",
+      "substitution",
+      "solving from graphs"
+    ]
+  },
+  {
+    "id": "A6",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Simultaneous (linear + quadratic)",
+    "subtopics": [
+      "One linear one quadratic"
+    ]
+  },
+  {
+    "id": "A7",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Quadratic equations — all methods",
+    "subtopics": [
+      "Factorise",
+      "formula",
+      "completing the square",
+      "discriminant"
+    ]
+  },
+  {
+    "id": "A8",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Algebraic fractions",
+    "subtopics": [
+      "Simplify",
+      "add/subtract",
+      "solve equations"
+    ]
+  },
+  {
+    "id": "A9",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Sequences — linear, quadratic, geometric",
+    "subtopics": [
+      "nth term",
+      "quadratic nth term",
+      "Fibonacci",
+      "geometric incl. surds"
+    ]
+  },
+  {
+    "id": "A10",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Straight line graphs y = mx + c",
+    "subtopics": [
+      "Gradient",
+      "intercept",
+      "equation of line",
+      "dividing a segment"
+    ]
+  },
+  {
+    "id": "A11",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Parallel & perpendicular lines",
+    "subtopics": [
+      "Parallel and perpendicular gradient relationships"
+    ]
+  },
+  {
+    "id": "A12",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Graph shapes — quadratic, cubic, reciprocal, trig",
+    "subtopics": [
+      "Sketch",
+      "roots",
+      "turning point",
+      "y = 1/x",
+      "sin/cos/tan curves"
+    ]
+  },
+  {
+    "id": "A13",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Real-life & exponential graphs; gradient & area",
+    "subtopics": [
+      "Distance-time",
+      "velocity-time",
+      "exponential",
+      "tangent gradient",
+      "area under curve"
+    ]
+  },
+  {
+    "id": "A14",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Transformations of graphs",
+    "subtopics": [
+      "Translations and reflections"
+    ]
+  },
+  {
+    "id": "A15",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Inequalities — graphical & quadratic",
+    "subtopics": [
+      "Regions",
+      "quadratic inequalities"
+    ]
+  },
+  {
+    "id": "A16",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Iteration",
+    "subtopics": [
+      "Iterative formula",
+      "convergence",
+      "growth models"
+    ]
+  },
+  {
+    "id": "A17",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Functions — notation, inverse, composite",
+    "subtopics": [
+      "f(x)",
+      "fg(x)",
+      "inverse"
+    ]
+  },
+  {
+    "id": "A18",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Circle equation & tangents",
+    "subtopics": [
+      "x² + y² = r²",
+      "tangent at a point"
+    ]
+  },
+  {
+    "id": "A19",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Completing the square & turning points",
+    "subtopics": [
+      "Vertex form",
+      "max/min"
+    ]
+  },
+  {
+    "id": "A20",
+    "strand": "A",
+    "strandName": "Algebra",
+    "title": "Algebraic proof",
+    "subtopics": [
+      "Prove odd/even",
+      "multiples",
+      "counter-example"
+    ]
+  },
+  {
+    "id": "R1",
+    "strand": "R",
+    "strandName": "Ratio",
+    "title": "Ratio simplifying & sharing",
+    "subtopics": [
+      "Simplify",
+      "share",
+      "3-part and chained ratios"
+    ]
+  },
+  {
+    "id": "R2",
+    "strand": "R",
+    "strandName": "Ratio",
+    "title": "Direct & inverse proportion (incl. graphs)",
+    "subtopics": [
+      "y ∝ x",
+      "y ∝ 1/x",
+      "combined",
+      "find k",
+      "proportion graphs"
+    ]
+  },
+  {
+    "id": "R3",
+    "strand": "R",
+    "strandName": "Ratio",
+    "title": "Percentage & ratio problems; best buys",
+    "subtopics": [
+      "Combined % + ratio",
+      "best buy",
+      "value for money"
+    ]
+  },
+  {
+    "id": "R4",
+    "strand": "R",
+    "strandName": "Ratio",
+    "title": "Speed, density, pressure",
+    "subtopics": [
+      "Speed",
+      "density",
+      "pressure; units",
+      "convert",
+      "calculate"
+    ]
+  },
+  {
+    "id": "R5",
+    "strand": "R",
+    "strandName": "Ratio",
+    "title": "Currency & unit conversions",
+    "subtopics": [
+      "Exchange rates",
+      "metric/imperial",
+      "time"
+    ]
+  },
+  {
+    "id": "G1",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Angles — parallel lines, polygons",
+    "subtopics": [
+      "Angle rules",
+      "parallel lines",
+      "interior/exterior angles"
+    ]
+  },
+  {
+    "id": "G2",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Pythagoras' theorem",
+    "subtopics": [
+      "2D",
+      "3D",
+      "from coordinates",
+      "is it right-angled?"
+    ]
+  },
+  {
+    "id": "G3",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Trigonometry — SOHCAHTOA",
+    "subtopics": [
+      "Right-angled trig",
+      "finding sides and angles"
+    ]
+  },
+  {
+    "id": "G4",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Exact trig values & 3D trig/Pythagoras",
+    "subtopics": [
+      "30/45/60 exact values",
+      "3D problems",
+      "line-plane angles"
+    ]
+  },
+  {
+    "id": "G5",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Sine & cosine rules, area of triangle",
+    "subtopics": [
+      "Sine rule",
+      "cosine rule",
+      "area = ½ab sin C"
+    ]
+  },
+  {
+    "id": "G6",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Circle theorems",
+    "subtopics": [
+      "Angle at centre",
+      "alternate segment",
+      "cyclic quadrilaterals",
+      "tangents"
+    ]
+  },
+  {
+    "id": "G7",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Vectors",
+    "subtopics": [
+      "Column",
+      "magnitude",
+      "collinearity",
+      "geometric proof"
+    ]
+  },
+  {
+    "id": "G8",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Transformations — rotation, reflection, enlargement",
+    "subtopics": [
+      "Describe",
+      "combined",
+      "negative scale factor",
+      "invariance"
+    ]
+  },
+  {
+    "id": "G9",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Area & volume — circles, sectors, solids, plans",
+    "subtopics": [
+      "Arc/sector",
+      "compound area",
+      "prisms",
+      "spheres",
+      "cones",
+      "frustum",
+      "plans & elevations"
+    ]
+  },
+  {
+    "id": "G10",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Similar & congruent shapes; area/volume scale factors",
+    "subtopics": [
+      "Congruence/similarity proof",
+      "length/area/volume scale factors"
+    ]
+  },
+  {
+    "id": "G11",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Constructions & loci",
+    "subtopics": [
+      "Bisector",
+      "arc",
+      "region",
+      "loci"
+    ]
+  },
+  {
+    "id": "G12",
+    "strand": "G",
+    "strandName": "Geometry",
+    "title": "Bearings & scale drawings",
+    "subtopics": [
+      "Bearings",
+      "maps",
+      "scale drawings"
+    ]
+  },
+  {
+    "id": "P1",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Basic probability & expectation",
+    "subtopics": [
+      "0-1 scale",
+      "relative frequency",
+      "expected frequency"
+    ]
+  },
+  {
+    "id": "P2",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Sample space, listings & counting",
+    "subtopics": [
+      "List outcomes systematically",
+      "product rule for counting"
+    ]
+  },
+  {
+    "id": "P3",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Venn diagrams, set notation & conditional probability",
+    "subtopics": [
+      "AND/OR/NOT",
+      "∪ ∩ ′",
+      "conditional 'given that'"
+    ]
+  },
+  {
+    "id": "P4",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Tree diagrams — independent",
+    "subtopics": [
+      "With replacement",
+      "AND ×",
+      "OR +",
+      "at least one"
+    ]
+  },
+  {
+    "id": "P5",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Tree diagrams — dependent",
+    "subtopics": [
+      "Without replacement",
+      "algebraic probability"
+    ]
+  },
+  {
+    "id": "P6",
+    "strand": "P",
+    "strandName": "Probability",
+    "title": "Frequency trees & two-way tables",
+    "subtopics": [
+      "Convert",
+      "fill in",
+      "calculate"
+    ]
+  },
+  {
+    "id": "S1",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Averages — mean, median, mode, range",
+    "subtopics": [
+      "From list/table",
+      "estimated mean from grouped data",
+      "combining means"
+    ]
+  },
+  {
+    "id": "S2",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Charts, pictograms & frequency polygons",
+    "subtopics": [
+      "Bar",
+      "pie",
+      "pictogram",
+      "frequency polygon",
+      "spot errors"
+    ]
+  },
+  {
+    "id": "S3",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Scatter graphs & correlation",
+    "subtopics": [
+      "Correlation type",
+      "line of best fit",
+      "outliers"
+    ]
+  },
+  {
+    "id": "S4",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Cumulative frequency & box plots",
+    "subtopics": [
+      "CF graph",
+      "median/IQR",
+      "box plot",
+      "compare distributions"
+    ]
+  },
+  {
+    "id": "S5",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Histograms",
+    "subtopics": [
+      "Equal/unequal class width",
+      "frequency density"
+    ]
+  },
+  {
+    "id": "S6",
+    "strand": "S",
+    "strandName": "Statistics",
+    "title": "Sampling & bias",
+    "subtopics": [
+      "Sampling",
+      "bias",
+      "capture-recapture",
+      "inferring from a sample"
+    ]
+  }
+]
