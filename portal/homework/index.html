@@ -48,10 +48,11 @@
         <section class="homework-page-section"><div class="homework-page-toolbar"><div><h2>Batch homework</h2><p>Assignments currently given to the selected batch.</p></div><span id="adminHomeworkCount" class="pill"></span></div><div id="adminHomeworkAssignments" class="homework-page-list"></div></section>
         <section class="homework-page-section"><div class="homework-page-toolbar"><div><h2>Assign a paper</h2><p>Choose a saved paper, set the instructions and due date, then publish to this batch.</p></div></div>
           <form id="assignPaperForm" class="homework-editor">
-            <div class="homework-filter-row"><label>Subject<select id="paperFilterSubject"></select></label><label>Main topic<select id="paperFilterStrand"></select></label><label>Topic or subtopic<input id="paperFilterText" type="search" placeholder="Filter papers"></label></div>
+            <div class="homework-filter-row"><label>Subject<select id="paperFilterSubject"></select></label><label>Main topic<select id="paperFilterStrand"></select></label><label>Topic<select id="paperFilterTopic"></select></label></div>
+            <label>Search papers<input id="paperFilterText" type="search" placeholder="Search by paper title or subtopic"></label>
             <label>Question paper<select id="existingPaperSelect" required></select></label>
             <div id="selectedPaperSummary" class="homework-paper-summary">Choose a paper to see its topic details.</div>
-            <div class="homework-filter-row"><label>Homework label<input id="assignmentCode" placeholder="e.g. Geometry-H2-Angles" required maxlength="70"></label><label>Due date<input id="assignmentDue" type="date"></label></div>
+            <label>Due date<input id="assignmentDue" type="date"></label>
             <label>Instructions<textarea id="assignmentInstructions" rows="3" placeholder="Tell students what to complete and how to submit it."></textarea></label>
             <button class="btn btn-primary" type="submit">Assign homework to batch</button><span id="assignPaperStatus" role="status"></span>
           </form>

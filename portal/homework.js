@@ -67,6 +67,22 @@ function fillPaperTopicSelect(){
   select.innerHTML='<option value="">Choose a topic</option>'+(group?.topics||[]).map(topic=>`<option value="${esc(topic.id)}">${esc(topic.id)} — ${esc(topic.title)}</option>`).join("");
   if(group?.topics.some(topic=>topic.id===oldValue))select.value=oldValue;
 }
+function fillPaperFilterTopicSelect(preserve=false){
+  const subjectId=$("#paperFilterSubject").value,strandId=$("#paperFilterStrand").value,select=$("#paperFilterTopic"),oldValue=preserve?select.value:"",entries=[];
+  for(const [id,groups] of Object.entries(taxonomies)){
+    if(subjectId!=="all"&&subjectId!==id)continue;
+    for(const group of groups){
+      if(strandId!=="all"&&strandId!==group.id)continue;
+      for(const topic of group.topics)entries.push({subjectId:id,strandId:group.id,...topic,groupName:group.name});
+    }
+  }
+  select.innerHTML='<option value="all">All topics</option>'+entries.map(item=>{
+    const value=`${item.subjectId}|${item.strandId}|${item.id}`;
+    const label=`${subjectId==="all"?`${subjectName(item.subjectId)} · `:""}${strandId==="all"?`${item.groupName} · `:""}${item.id} — ${item.title}`;
+    return `<option value="${esc(value)}">${esc(label)}</option>`;
+  }).join("");
+  if(preserve&&[...select.options].some(option=>option.value===oldValue))select.value=oldValue;
+}
 function updatePaperCodePrefix(){
   const field=$("#newPaperCode"),subjectId=$("#newPaperSubject").value,strandId=$("#newPaperStrand").value,topicId=$("#newPaperTopic").value;
   const suffix=generatedPaperCodePrefix&&field.value.startsWith(generatedPaperCodePrefix)?field.value.slice(generatedPaperCodePrefix.length):field.value;
@@ -159,11 +175,12 @@ function initAdmin(){
   if(batches.some(batch=>batch.id===selectedBatch))batchSelect.value=selectedBatch;
   fillSubjectSelect($("#paperFilterSubject"),true);fillSubjectSelect($("#newPaperSubject"));
   const assignedSubject=(batches.find(item=>item.id===batchSelect.value)||batches[0])?.subjectIds?.[0];if(assignedSubject&&SUBJECTS.some(item=>item.id===assignedSubject))$("#paperFilterSubject").value=assignedSubject;
-  fillStrandSelect($("#paperFilterStrand"),$("#paperFilterSubject").value,true);fillStrandSelect($("#newPaperStrand"),$("#newPaperSubject").value);fillPaperTopicSelect();updatePaperCodePrefix();
+  fillStrandSelect($("#paperFilterStrand"),$("#paperFilterSubject").value,true);fillPaperFilterTopicSelect();fillStrandSelect($("#newPaperStrand"),$("#newPaperSubject").value);fillPaperTopicSelect();updatePaperCodePrefix();
   if(!adminUiInitialized){
-    batchSelect.addEventListener("change",()=>{const batch=batches.find(item=>item.id===batchSelect.value);const subjectId=batch?.subjectIds?.[0];if(subjectId&&SUBJECTS.some(item=>item.id===subjectId)){$("#paperFilterSubject").value=subjectId;fillStrandSelect($("#paperFilterStrand"),subjectId,true);}renderAdminAssignments();renderPaperOptions();});
-    $("#paperFilterSubject").addEventListener("change",()=>{fillStrandSelect($("#paperFilterStrand"),$("#paperFilterSubject").value,true);renderPaperOptions();});
-    $("#paperFilterStrand").addEventListener("change",renderPaperOptions);
+    batchSelect.addEventListener("change",()=>{const batch=batches.find(item=>item.id===batchSelect.value);const subjectId=batch?.subjectIds?.[0];if(subjectId&&SUBJECTS.some(item=>item.id===subjectId))$("#paperFilterSubject").value=subjectId;fillStrandSelect($("#paperFilterStrand"),$("#paperFilterSubject").value,true);fillPaperFilterTopicSelect();renderAdminAssignments();renderPaperOptions();});
+    $("#paperFilterSubject").addEventListener("change",()=>{fillStrandSelect($("#paperFilterStrand"),$("#paperFilterSubject").value,true);fillPaperFilterTopicSelect();renderPaperOptions();});
+    $("#paperFilterStrand").addEventListener("change",()=>{fillPaperFilterTopicSelect();renderPaperOptions();});
+    $("#paperFilterTopic").addEventListener("change",renderPaperOptions);
     $("#paperFilterText").addEventListener("input",renderPaperOptions);
     $("#newPaperSubject").addEventListener("change",()=>{fillStrandSelect($("#newPaperStrand"),$("#newPaperSubject").value);fillPaperTopicSelect();updatePaperCodePrefix();});
     $("#newPaperStrand").addEventListener("change",()=>{fillPaperTopicSelect();updatePaperCodePrefix();});
@@ -179,8 +196,8 @@ function initAdmin(){
 function renderAdmin(){initAdmin();}
 
 function filteredPapers(){
-  const subject=$("#paperFilterSubject").value,strand=$("#paperFilterStrand").value,needle=$("#paperFilterText").value.trim().toLowerCase();
-  return papers.filter(paper=>(subject==="all"||paper.subjectId===subject)&&(strand==="all"||paper.strandId===strand)&&(!needle||[paper.code,paper.title,paper.topic,paper.subtopic,paper.notes].some(value=>String(value||"").toLowerCase().includes(needle))));
+  const subject=$("#paperFilterSubject").value,strand=$("#paperFilterStrand").value,topic=$("#paperFilterTopic").value,needle=$("#paperFilterText").value.trim().toLowerCase();
+  return papers.filter(paper=>(subject==="all"||paper.subjectId===subject)&&(strand==="all"||paper.strandId===strand)&&(topic==="all"||`${paper.subjectId}|${paper.strandId}|${paper.topic}`===topic)&&(!needle||[paper.code,paper.title,paper.topic,paper.subtopic,paper.notes].some(value=>String(value||"").toLowerCase().includes(needle))));
 }
 function renderPaperOptions(){
   const select=$("#existingPaperSelect"),filtered=filteredPapers();select.innerHTML='<option value="">Choose a saved paper</option>'+filtered.map(paper=>`<option value="${esc(paper.id)}">${esc(paper.code||paper.title)} · ${esc(paper.title)}</option>`).join("");
@@ -264,8 +281,8 @@ async function assignPaperToBatch(event){
   if(!batchId){status.textContent="Choose a batch first.";return;}if(!paper){status.textContent="Choose a paper from the library.";return;}
   button.disabled=true;status.textContent="Assigning…";
   try{const batch=batches.find(item=>item.id===batchId),batchSubjects=batch?.subjectIds||[];if(batchSubjects.length&&!batchSubjects.includes(paper.subjectId)){status.textContent="That paper’s subject is not assigned to this batch.";return;}
-    await setDoc(doc(collection(db,"homeworkAssignments")),{code:$("#assignmentCode").value.trim(),title:paper.title,paperTitle:paper.title,paperCode:paper.code||"",paperId:paper.id,r2Key:paper.r2Key||"",subjectId:paper.subjectId,strandId:paper.strandId,topic:paper.topic||"",subtopic:paper.subtopic||"",paperNotes:paper.notes||"",pdfUrl:paper.pdfUrl||"",pdfStoragePath:paper.pdfStoragePath||"",pdfStartPage:1,instructions:$("#assignmentInstructions").value.trim(),batchIds:[batchId],status:"published",createdBy:currentUser.uid,createdAt:serverTimestamp(),assignedAt:serverTimestamp(),dueAt:$("#assignmentDue").value?Timestamp.fromDate(new Date(`${$("#assignmentDue").value}T23:59:59`)):null});
-    status.textContent="Homework assigned to the selected batch.";$("#assignmentCode").value="";$("#assignmentDue").value="";$("#assignmentInstructions").value="";await loadData();
+    await setDoc(doc(collection(db,"homeworkAssignments")),{code:paper.code||paper.title,title:paper.title,paperTitle:paper.title,paperCode:paper.code||"",paperId:paper.id,r2Key:paper.r2Key||"",subjectId:paper.subjectId,strandId:paper.strandId,topic:paper.topic||"",subtopic:paper.subtopic||"",paperNotes:paper.notes||"",pdfUrl:paper.pdfUrl||"",pdfStoragePath:paper.pdfStoragePath||"",pdfStartPage:1,instructions:$("#assignmentInstructions").value.trim(),batchIds:[batchId],status:"published",createdBy:currentUser.uid,createdAt:serverTimestamp(),assignedAt:serverTimestamp(),dueAt:$("#assignmentDue").value?Timestamp.fromDate(new Date(`${$("#assignmentDue").value}T23:59:59`)):null});
+    status.textContent="Homework assigned to the selected batch.";$("#assignmentDue").value="";$("#assignmentInstructions").value="";await loadData();
   }catch(error){console.error("Could not assign homework",error);status.textContent=error.code==="permission-denied"?"Firestore denied the assignment. Check the homework assignment rules.":"Could not assign this paper.";}
   finally{button.disabled=false;}
 }
